@@ -1,0 +1,105 @@
+name: ✨ Sugerir Funcionalidade
+description: Proponha uma nova funcionalidade, melhoria arquitetural ou novo provider/domínio.
+title: "[FEATURE] <descrição curta e objetiva>"
+labels: ["enhancement", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por propor uma melhoria ao ecossistema CerneBR. Solicitações **bem-fundamentadas** (com problema claro, alternativas avaliadas e impacto mensurável) são priorizadas no triage.
+
+        > 💡 Para discussões **abertas** ou ideias em fase inicial, prefira o [GitHub Discussions](https://github.com/CerneBR/gateway-nacional/discussions) — Issues são para propostas concretas.
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Pré-requisitos
+      options:
+        - label: Pesquisei Issues e Discussions e esta ideia ainda não foi proposta.
+          required: true
+        - label: Considerei se a funcionalidade pertence ao **backend** ou ao **portal web**.
+          required: true
+        - label: Li e concordo com o [Código de Conduta](https://github.com/CerneBR/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true
+
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repositório alvo
+      options:
+        - gateway-nacional (backend Java/Spring)
+        - gateway-nacional-web (portal Next.js)
+        - Ambos
+        - Não tenho certeza
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo de proposta
+      options:
+        - Novo domínio / novo provider externo
+        - Nova rota em domínio existente
+        - Melhoria de performance / resiliência
+        - Melhoria de DX / portal web
+        - Mudança de contrato público (breaking change)
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que motiva a proposta
+      description: Que dor real esta funcionalidade resolve? Quem é afetado hoje?
+      placeholder: |
+        Hoje, ao consultar dados X, o consumidor precisa fazer N requisições a M provedores e implementar fallback do lado dele.
+        Isso gera retrabalho, inconsistência de schema e latência alta.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solução proposta
+      description: Como você imagina a feature funcionando? Inclua contrato de API se aplicável (endpoint, query params, payload, status codes).
+      placeholder: |
+        Adicionar `GET /v1/<dominio>/<recurso>/{id}` que retorna o DTO unificado X.
+        Em cascata: Provedor A (primário) → Provedor B (fallback) → Provedor C (fallback de scraping).
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Que outras abordagens você avaliou? Por que esta é a melhor?
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto técnico
+      description: Quebra de contrato? Nova dependência? Aumento de footprint? Mudança de SLA? Impacto em métricas?
+
+  - type: textarea
+    id: providers
+    attributes:
+      label: Provedores externos envolvidos (se aplicável)
+      description: Liste fontes oficiais ou alternativas, com URLs e nível de confiabilidade percebido.
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Contexto adicional
+      description: Links para documentação oficial, RFCs, exemplos em outros projetos, screenshots de mockups.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Você gostaria de contribuir com a implementação?
+      options:
+        - label: Sim, pretendo abrir o Pull Request se a proposta for aceita.
+        - label: Posso colaborar com revisão, mas não com implementação.
+        - label: Apenas estou sugerindo; não vou implementar.

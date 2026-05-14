@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Documentação oficial
+    url: https://cernebr.dev.br
+    about: Consulte o portal oficial antes de abrir uma Issue — muitas dúvidas já estão respondidas lá.
+  - name: 💬 Discussões técnicas (GitHub Discussions)
+    url: https://github.com/CerneBR/gateway-nacional/discussions
+    about: Para dúvidas abertas, RFCs e debates de arquitetura — não use Issues para isso.
+  - name: 🔒 Reportar vulnerabilidade de segurança (canal privado)
+    url: https://github.com/CerneBR/.github/blob/main/SECURITY.md
+    about: NUNCA abra Issue pública para vulnerabilidades. Siga o processo privado descrito na Política de Segurança.
+  - name: 🤝 Código de Conduta
+    url: https://github.com/CerneBR/.github/blob/main/CODE_OF_CONDUCT.md
+    about: Reportar violações ou tirar dúvidas sobre nosso Código de Conduta.

@@ -1,0 +1,127 @@
+name: 🐛 Reportar Bug
+description: Relate um defeito reproduzível em um repositório da CerneBR.
+title: "[BUG] <descrição curta e específica>"
+labels: ["bug", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por dedicar tempo a reportar este bug. Para acelerar a triagem, preencha **todos** os campos abaixo com o máximo de precisão.
+
+        > ⚠️ **Não use este formulário para vulnerabilidades de segurança.** Siga o processo privado em [SECURITY.md](https://github.com/CerneBR/.github/blob/main/SECURITY.md).
+
+  - type: checkboxes
+    id: prerequisites
+    attributes:
+      label: Pré-requisitos
+      description: Confirme cada item antes de prosseguir.
+      options:
+        - label: Pesquisei Issues abertas e fechadas e este bug ainda não foi relatado.
+          required: true
+        - label: Reproduzi o problema na **versão estável mais recente** (ou no `main`).
+          required: true
+        - label: Esta Issue **não** é uma vulnerabilidade de segurança (caso seja, vou usar o canal privado).
+          required: true
+        - label: Li e concordo com o [Código de Conduta](https://github.com/CerneBR/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true
+
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repositório afetado
+      description: Em qual projeto o bug ocorre?
+      options:
+        - gateway-nacional (backend Java/Spring)
+        - gateway-nacional-web (portal Next.js)
+        - .github (governança organizacional)
+        - Outro / não tenho certeza
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão / Commit
+      description: Tag de release, número de versão ou SHA do commit em que o bug ocorre.
+      placeholder: "v1.4.2  ou  commit a1b2c3d"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição do bug
+      description: Explique de forma clara e concisa o que está acontecendo.
+      placeholder: Ao consultar o endpoint X com payload Y, o gateway retorna Z em vez do esperado W.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos para reproduzir
+      description: Sequência mínima e determinística que dispara o bug. Inclua comandos `curl`, requests, snippets de código ou Docker reproducer.
+      placeholder: |
+        1. Subir a stack com `docker compose up -d`.
+        2. Executar `curl -i http://localhost:8080/cep/01310100`.
+        3. Observar resposta HTTP 503 com Problem Detail "all-providers".
+      render: bash
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria acontecer?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento observado
+      description: O que de fato acontece? Cole logs, mensagens de erro e métricas relevantes (com `traceId` quando aplicável).
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Versões exatas. Sem isso, o bug é praticamente impossível de reproduzir.
+      value: |
+        - SO:
+        - JDK (backend) / Node.js (frontend):
+        - Versão do repositório:
+        - Modo de deploy (Docker / nativo / cloud):
+        - Redis (versão / hosted):
+        - Sidecars ativos (FlareSolverr / SISAB): sim / não
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs e evidências adicionais
+      description: Stacktraces, screenshots, dashboards Prometheus, harvest de métricas, etc. **Mascare dados sensíveis** (CNPJs, CEPs, e-mails de terceiros).
+      render: text
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround conhecido
+      description: Se você descobriu uma forma de contornar o problema temporariamente, descreva aqui.
+
+  - type: checkboxes
+    id: severity
+    attributes:
+      label: Severidade percebida
+      description: Marque o que descreve melhor o impacto.
+      options:
+        - label: 🟥 Crítico — bloqueia uso em produção, sem workaround.
+        - label: 🟧 Alto — degrada funcionalidade central, workaround possível mas custoso.
+        - label: 🟨 Médio — funcionalidade não-central afetada.
+        - label: 🟩 Baixo — incômodo cosmético ou de DX.
