@@ -2,7 +2,7 @@
 <div align="center">
 
 <!-- TODO: substituir pelo banner oficial hospedado em https://cernebr.dev.br/assets/banner.png -->
-<img src="https://placehold.co/1200x300/050505/39FF14?text=CerneBR+%E2%80%94+Infraestrutura+de+Dados+P%C3%BAblicos+Brasileiros" alt="CerneBR — Infraestrutura de Dados Públicos Brasileiros" width="100%" />
+<img src="banner.svg" alt="CerneBR — Infraestrutura de Dados Públicos Brasileiros" width="100%" />
 
 <h1>CerneBR</h1>
 
