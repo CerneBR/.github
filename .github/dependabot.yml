@@ -1,0 +1,128 @@
+# Dependabot — referência para os repositórios da CerneBR.
+#
+# Este arquivo é um TEMPLATE. Copie-o para `.github/dependabot.yml` no repositório
+# alvo (gateway-nacional ou gateway-nacional-web) e mantenha somente os blocos
+# pertinentes àquele projeto. Dependabot lê o arquivo do próprio repositório,
+# não da org `.github`.
+#
+# Documentação: https://docs.github.com/code-security/dependabot
+
+version: 2
+updates:
+  # ---------------------------------------------------------------------------
+  # Backend Java (gateway-nacional) — Maven
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "java"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    reviewers:
+      - "CerneBR/mantenedores-backend"
+    groups:
+      spring-ecosystem:
+        patterns:
+          - "org.springframework*"
+          - "org.springframework.boot:*"
+          - "org.springframework.cloud:*"
+      observability:
+        patterns:
+          - "io.micrometer:*"
+      testing:
+        patterns:
+          - "org.testcontainers:*"
+          - "org.wiremock:*"
+          - "org.junit*"
+    ignore:
+      # Atualizações de major exigem revisão arquitetural manual.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # ---------------------------------------------------------------------------
+  # Frontend (gateway-nacional-web) — npm
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "javascript"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    reviewers:
+      - "CerneBR/mantenedores-frontend"
+    groups:
+      next-ecosystem:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+          - "@vercel/*"
+      react-ecosystem:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "@testing-library/*"
+          - "@playwright/*"
+          - "jsdom"
+      tooling:
+        patterns:
+          - "eslint*"
+          - "prettier*"
+          - "husky"
+          - "lint-staged"
+          - "typescript"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # ---------------------------------------------------------------------------
+  # GitHub Actions — manter workflows seguros
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(ci)"
+
+  # ---------------------------------------------------------------------------
+  # Docker — imagens base do gateway e dos sidecars
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Sao_Paulo"
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "chore(docker)"

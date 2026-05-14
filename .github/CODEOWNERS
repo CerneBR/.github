@@ -1,0 +1,39 @@
+# CODEOWNERS — Repositório .github da organização CerneBR
+#
+# Define quem é responsável pela revisão de cada parte deste repositório de
+# governança. O GitHub solicita automaticamente review do owner pertinente
+# quando um arquivo dentro do escopo é alterado em um Pull Request.
+#
+# Sintaxe: <pattern>  <@user-ou-team> [@outro-owner-ou-team]
+# Patterns posteriores SOBRESCREVEM patterns anteriores quando se sobrepõem.
+
+# -----------------------------------------------------------------------------
+# Default — qualquer mudança neste repo exige revisão de um Owner da org.
+# -----------------------------------------------------------------------------
+*                                       @CerneBR/owners
+
+# -----------------------------------------------------------------------------
+# Política e governança — mudanças exigem Owner + time de Comunidade/Segurança.
+# -----------------------------------------------------------------------------
+/CONTRIBUTING.md                        @CerneBR/owners @CerneBR/community
+/CODE_OF_CONDUCT.md                     @CerneBR/owners @CerneBR/community
+/SUPPORT.md                             @CerneBR/owners @CerneBR/community
+/SECURITY.md                            @CerneBR/owners @CerneBR/security
+/profile/README.md                      @CerneBR/owners @CerneBR/community
+
+# -----------------------------------------------------------------------------
+# Templates de Issues/PR — afetam todos os repositórios via herança.
+# -----------------------------------------------------------------------------
+/.github/ISSUE_TEMPLATE/                @CerneBR/owners @CerneBR/community
+/.github/PULL_REQUEST_TEMPLATE.md       @CerneBR/owners @CerneBR/mantenedores
+
+# -----------------------------------------------------------------------------
+# Segurança e dependências — escopo do time de segurança.
+# -----------------------------------------------------------------------------
+/.github/dependabot.yml                 @CerneBR/owners @CerneBR/security
+/.github/CODEOWNERS                     @CerneBR/owners
+
+# -----------------------------------------------------------------------------
+# Guias operacionais — mantidos pelos Owners da org.
+# -----------------------------------------------------------------------------
+/docs/                                  @CerneBR/owners
